@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Muhammad Seham</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0a0a0f;
+            color: #e8e4dc;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c9a96e;
+            border-radius: 2px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 4rem;
+            background: rgba(10, 10, 15, 0.85);
+            /* backdrop-filter: blur(12px); */
+            border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c9a96e, #e8d5a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #a09888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c9a96e;
+        }
+
+        .nav-toggle {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #c9a96e;
+            transition: all 0.3s;
+        }
+
+        section {
+            padding: 6rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201, 169, 110, 0.1);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c9a96e;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #c9a96e;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        .hero-name span {
+            background: linear-gradient(135deg, #c9a96e 0%, #e8d5a3 50%, #c9a96e 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .hero-role {
+            font-size: 1.1rem;
+            color: #a09888;
+            margin: 1.2rem 0;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+
+        .hero-desc {
+            color: #7a7060;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-width: 440px;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            animation: fadeUp 0.6s 0.4s ease both;
+        }
+
+        .btn-primary {
+            background: #c9a96e;
+            color: #0a0a0f;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background: #e8d5a3;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #c9a96e;
+            padding: 14px 32px;
+            border: 1px solid rgba(201, 169, 110, 0.4);
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-outline:hover {
+            border-color: #c9a96e;
+            background: rgba(201, 169, 110, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeUp 0.6s 0.5s ease both;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            animation: spin 12s linear infinite;
+        }
+
+        .avatar-ring::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: #c9a96e;
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+
+        .avatar-inner {
+            position: absolute;
+            inset: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a1612 0%, #2a2218 50%, #1a1612 100%);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .avatar-initials {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c9a96e, #e8d5a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-chips {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-chip {
+            background: rgba(201, 169, 110, 0.08);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .stat-chip strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #c9a96e;
+        }
+
+        .stat-chip small {
+            font-size: 0.72rem;
+            color: #7a7060;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* SECTION HEADER */
+        .sec-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .sec-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #c9a96e;
+            margin-bottom: 0.75rem;
+        }
+
+        .sec-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .sec-line {
+            width: 40px;
+            height: 2px;
+            background: #c9a96e;
+            margin: 1.2rem auto 0;
+        }
+
+        /* ABOUT */
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-img-box {
+            position: relative;
+            height: 420px;
+            background: linear-gradient(135deg, #1a1612, #2a2218);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-img-box::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            right: -16px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            border-radius: 12px;
+            z-index: -1;
+        }
+
+        .about-decor {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(201, 169, 110, 0.06);
+        }
+
+        .exp-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            background: #c9a96e;
+            color: #0a0a0f;
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+
+        .exp-badge strong {
+            display: block;
+            font-size: 1.4rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .exp-badge span {
+            font-size: 0.75rem;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-text p {
+            color: #7a7060;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1.8rem;
+        }
+
+        .skill-pill {
+            background: rgba(201, 169, 110, 0.08);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            color: #c9a96e;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* SERVICES */
+        .services-sec {
+            background: rgba(201, 169, 110, 0.03);
+            border-top: 1px solid rgba(201, 169, 110, 0.08);
+            border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+        }
+
+        .services-sec>* {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 0 4rem 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(201, 169, 110, 0.12);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            border-color: rgba(201, 169, 110, 0.35);
+            transform: translateY(-4px);
+            background: rgba(201, 169, 110, 0.05);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            color: #7a7060;
+            font-size: 0.88rem;
+            line-height: 1.8;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .proj-card {
+            border: 1px solid rgba(201, 169, 110, 0.12);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.35s;
+            background: rgba(255, 255, 255, 0.02);
+            position: relative;
+        }
+
+        .proj-card:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .proj-card:hover {
+            border-color: rgba(201, 169, 110, 0.35);
+            transform: translateY(-5px);
+        }
+
+        .proj-thumb {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proj-card:first-child .proj-thumb {
+            height: 280px;
+        }
+
+        .proj-thumb-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .proj-emoji {
+            position: relative;
+            z-index: 1;
+        }
+
+        .proj-body {
+            padding: 1.5rem;
+        }
+
+        .proj-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .proj-tag {
+            font-size: 0.7rem;
+            color: #c9a96e;
+            background: rgba(201, 169, 110, 0.1);
+            padding: 3px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.06em;
+        }
+
+        .proj-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .proj-body p {
+            color: #7a7060;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .proj-link {
+            color: #c9a96e;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .proj-link:hover {
+            text-decoration: underline;
+        }
+
+        /* EXPERIENCE */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: rgba(201, 169, 110, 0.2);
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 1.5rem;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -2.4rem;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c9a96e;
+            border: 2px solid #0a0a0f;
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.3);
+        }
+
+        .tl-period {
+            font-size: 0.75rem;
+            color: #c9a96e;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .tl-role {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .tl-company {
+            color: #a09888;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .tl-desc {
+            color: #7a7060;
+            font-size: 0.88rem;
+            line-height: 1.8;
+        }
+
+        /* CONTACT */
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: #7a7060;
+            font-size: 0.9rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #a09888;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: #c9a96e;
+        }
+
+        .contact-link-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(201, 169, 110, 0.1);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            color: #7a7060;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            border-radius: 8px;
+            color: #e8e4dc;
+            padding: 12px 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: rgba(201, 169, 110, 0.5);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid rgba(201, 169, 110, 0.1);
+            padding: 2.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            color: #5a5348;
+            font-size: 0.82rem;
+        }
+
+        footer a {
+            color: #c9a96e;
+            text-decoration: none;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7a7060;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social:hover {
+            border-color: #c9a96e;
+            color: #c9a96e;
+        }
+
+        /* BG DECOR */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.04) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* === RESPONSIVE === */
+
+        /* TABLET */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1.2rem 2.5rem;
+            }
+
+            section {
+                padding: 5rem 2.5rem;
+            }
+
+            .hero {
+                padding: 0 2.5rem;
+            }
+
+            .hero-grid {
+                gap: 2.5rem;
+            }
+
+            .avatar-wrap {
+                width: 260px;
+                height: 260px;
+            }
+
+            .about-wrap {
+                gap: 3rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 2.5rem 5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .proj-card:first-child {
+                grid-column: auto;
+            }
+
+            footer {
+                padding: 2rem 2.5rem;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(10, 10, 15, 0.97);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                z-index: 200;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .nav-toggle {
+                display: flex;
+                z-index: 300;
+                position: relative;
+            }
+
+            .hero {
+                padding: 2rem 1.5rem;
+                min-height: auto;
+                padding-top: 7rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .avatar-wrap {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-desc {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .hero-btns {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .stat-chips {
+                justify-content: center;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .about-wrap {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-img-box {
+                height: 280px;
+            }
+
+            .about-img-box::before {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1.5rem 4rem;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+
+            .sec-header {
+                margin-bottom: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-name {
+                font-size: 2.2rem;
+            }
+
+            .btn-primary,
+            .btn-outline {
+                padding: 12px 24px;
+                font-size: 0.82rem;
+            }
+
+            .avatar-wrap {
+                width: 160px;
+                height: 160px;
+            }
+
+            .avatar-initials {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">MS.</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" onclick="closeMenu()">About</a></li>
+            <li><a href="#services" onclick="closeMenu()">Services</a></li>
+            <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+            <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle" onclick="toggleMenu()">
+            <span id="bar1"></span>
+            <span id="bar2"></span>
+            <span id="bar3"></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tag">Available for freelance</div>
+                <h1 class="hero-name">Muhammad<br><span>Seham.</span></h1>
+                <p class="hero-role">Full Stack Developer &amp; UI Designer</p>
+                <p class="hero-desc">Karachi se taaluq rakhne wala ek passionate developer jo digital experiences ko
+                    khubsurat aur functional banata hai. Clean code, bold design.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn-primary">Kaam Dekho</a>
+                    <a href="#contact" class="btn-outline">Baat Karo</a>
+                </div>
+                <div class="stat-chips">
+                    <div class="stat-chip"><strong>5+</strong><small>Saal ka tajurba</small></div>
+                    <div class="stat-chip"><strong>40+</strong><small>Projects</small></div>
+                    <div class="stat-chip"><strong>25+</strong><small>Clients</small></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="avatar-wrap">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-inner">
+                        <div class="avatar-initials">AR</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="sec-header">
+            <p class="sec-label">Mera Bare Mein</p>
+            <h2 class="sec-title">Kaun Hoon Main?</h2>
+            <div class="sec-line"></div>
+        </div>
+        <div class="about-wrap">
+            <div class="about-img-box">
+                <div class="about-decor">AR</div>
+                <div class="exp-badge">
+                    <strong>5+</strong>
+                    <span>Saal ka tajurba</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Developer &amp; Designer — Karachi, Pakistan</h3>
+                <p>Main Ahmed Raza hoon — ek full stack developer jo modern web technologies mein maahir hai. Mere liye
+                    code sirf ek tool nahi, balki ek art form hai jisse main ideas ko reality mein tabdeel karta hoon.
+                </p>
+                <p>Mera kaam sirf websites banana nahi — main aisi digital experiences create karta hoon jo users ko
+                    genuinely impress karen. Performance, design, aur user experience — teeno par mera focus hota hai.
+                </p>
+                <p>Jab main code nahi karta, toh new technologies explore karta hoon aur chai ke saath design patterns
+                    ke baare mein sochta hoon.</p>
+                <div class="skills-list">
+                    <span class="skill-pill">React.js</span>
+                    <span class="skill-pill">Node.js</span>
+                    <span class="skill-pill">TypeScript</span>
+                    <span class="skill-pill">Python</span>
+                    <span class="skill-pill">MongoDB</span>
+                    <span class="skill-pill">PostgreSQL</span>
+                    <span class="skill-pill">Figma</span>
+                    <span class="skill-pill">Next.js</span>
+                    <span class="skill-pill">Docker</span>
+                    <span class="skill-pill">AWS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <div class="services-sec" id="services">
+        <section style="padding-bottom: 1rem;">
+            <div class="sec-header">
+                <p class="sec-label">Kya Karta Hoon</p>
+                <h2 class="sec-title">Meri Services</h2>
+                <div class="sec-line"></div>
+            </div>
+        </section>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🌐</span>
+                <h3>Web Development</h3>
+                <p>Modern aur fast websites jo har device par perfectly kaam karen. React, Next.js aur Node.js ka use
+                    karke scalable applications banata hoon.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🎨</span>
+                <h3>UI/UX Design</h3>
+                <p>Figma mein pixel-perfect designs. Users ke liye intuitive aur visually stunning interfaces create
+                    karta hoon jo conversion badhate hain.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📱</span>
+                <h3>Mobile Apps</h3>
+                <p>React Native se cross-platform mobile applications develop karta hoon jo iOS aur Android dono par
+                    native feel dete hain.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">⚡</span>
+                <h3>Performance Optimization</h3>
+                <p>Slow websites ko lightning-fast banata hoon. Core Web Vitals improve karna aur SEO optimization mera
+                    kaam hai.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🔗</span>
+                <h3>API Development</h3>
+                <p>RESTful aur GraphQL APIs design karta hoon. Secure aur well-documented backend systems jo scale karte
+                    hain.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">☁️</span>
+                <h3>Cloud & DevOps</h3>
+                <p>AWS, Docker aur CI/CD pipelines set up karta hoon. Your app ko reliable aur always-up rakhna meri
+                    zimmedari hai.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="sec-header">
+            <p class="sec-label">Mera Kaam</p>
+            <h2 class="sec-title">Featured Projects</h2>
+            <div class="sec-line"></div>
+        </div>
+        <div class="projects-grid">
+            <div class="proj-card">
+                <div class="proj-thumb">
+                    <div class="proj-thumb-bg" style="background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);">
+                    </div>
+                    <span class="proj-emoji">🛍️</span>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-tags">
+                        <span class="proj-tag">Next.js</span>
+                        <span class="proj-tag">MongoDB</span>
+                        <span class="proj-tag">Stripe</span>
+                        <span class="proj-tag">Redux</span>
+                    </div>
+                    <h3>ShopKaro — E-Commerce Platform</h3>
+                    <p>Ek full-featured e-commerce platform jo Pakistani businesses ke liye banaya. Real-time inventory,
+                        multiple payment gateways aur admin dashboard ke saath. 10,000+ active users.</p>
+                    <a href="#" class="proj-link">Project Dekho →</a>
+                </div>
+            </div>
+            <div class="proj-card">
+                <div class="proj-thumb">
+                    <div class="proj-thumb-bg" style="background: linear-gradient(135deg, #0d1b0d, #1a3a1a, #0d2b0d);">
+                    </div>
+                    <span class="proj-emoji">📊</span>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-tags">
+                        <span class="proj-tag">React</span>
+                        <span class="proj-tag">D3.js</span>
+                        <span class="proj-tag">Python</span>
+                    </div>
+                    <h3>DataViz Dashboard</h3>
+                    <p>Real-time analytics dashboard jo complex data ko simple visuals mein convert karta hai. Fintech
+                        startup ke liye banaya gaya.</p>
+                    <a href="#" class="proj-link">Project Dekho →</a>
+                </div>
+            </div>
+            <div class="proj-card">
+                <div class="proj-thumb">
+                    <div class="proj-thumb-bg" style="background: linear-gradient(135deg, #1a0d1a, #2d1a2d, #1a0d1a);">
+                    </div>
+                    <span class="proj-emoji">💬</span>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-tags">
+                        <span class="proj-tag">React Native</span>
+                        <span class="proj-tag">Socket.io</span>
+                        <span class="proj-tag">Node.js</span>
+                    </div>
+                    <h3>ChatFlow — Messaging App</h3>
+                    <p>End-to-end encrypted messaging app with real-time features. Groups, media sharing aur voice notes
+                        ke saath complete communication platform.</p>
+                    <a href="#" class="proj-link">Project Dekho →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="sec-header">
+            <p class="sec-label">Safar</p>
+            <h2 class="sec-title">Mera Tajurba</h2>
+            <div class="sec-line"></div>
+        </div>
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-period">2022 — Abhi Tak</div>
+                <div class="tl-role">Senior Full Stack Developer</div>
+                <div class="tl-company">TechVentures Pvt Ltd — Karachi</div>
+                <p class="tl-desc">Team lead ke tor par kaam kar raha hoon. 8 developers ki team ko guide karta hoon.
+                    Major clients ke liye high-scale applications develop ki hain. React aur Node.js architecture design
+                    karna meri zimmedari thi.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-period">2020 — 2022</div>
+                <div class="tl-role">Frontend Developer</div>
+                <div class="tl-company">DigitalCraft Agency — Lahore</div>
+                <p class="tl-desc">30+ client projects pe kaam kiya. React aur Vue.js se responsive web applications
+                    banai. Performance optimization mein 40% improvement achieve ki. UI/UX team ke saath close
+                    collaboration.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-period">2019 — 2020</div>
+                <div class="tl-role">Junior Web Developer</div>
+                <div class="tl-company">StartupHub — Karachi</div>
+                <p class="tl-desc">Career ki shuruwat yahaan se hui. HTML, CSS, JavaScript aur WordPress pe solid
+                    foundation banayi. First commercial project ek local restaurant ka website tha jo abhi bhi live hai.
+                </p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-period">2015 — 2019</div>
+                <div class="tl-role">BSc Computer Science</div>
+                <div class="tl-company">FAST-NUCES — Karachi</div>
+                <p class="tl-desc">Computer Science mein graduation. Data Structures, Algorithms, Web Development aur
+                    Software Engineering ke subjects padhe. Final year project ek AI-powered chatbot tha.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="sec-header">
+            <p class="sec-label">Rabta Karo</p>
+            <h2 class="sec-title">Baat Karte Hain</h2>
+            <div class="sec-line"></div>
+        </div>
+        <div class="contact-inner">
+            <div class="contact-info">
+                <h3>Koi Project Hai? Mil Ke Karte Hain!</h3>
+                <p>Agar aapke paas koi idea hai ya koi existing project improve karna chahte hain — main sun'ne ke liye
+                    taiyar hoon. Usually 24 ghante mein reply karta hoon.</p>
+                <div class="contact-links">
+                    <a href="mailto:ahmed@example.com" class="contact-link">
+                        <div class="contact-link-icon">✉️</div>
+                        ahmed@example.com
+                    </a>
+                    <a href="tel:+923001234567" class="contact-link">
+                        <div class="contact-link-icon">📞</div>
+                        +92 300 123 4567
+                    </a>
+                    <a href="#" class="contact-link">
+                        <div class="contact-link-icon">📍</div>
+                        Karachi, Pakistan
+                    </a>
+                    <a href="#" class="contact-link">
+                        <div class="contact-link-icon">💼</div>
+                        linkedin.com/in/ahmedraza
+                    </a>
+                </div>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label>Aapka Naam</label>
+                    <input type="text" placeholder="Jaise: Ali Khan">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="ali@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" placeholder="Project ke baare mein">
+                </div>
+                <div class="form-group">
+                    <label>Aapka Paighaam</label>
+                    <textarea placeholder="Apna project ya idea yahan describe karo..."></textarea>
+                </div>
+                <button class="btn-primary" style="width: 100%; text-align: center; border: none;"
+                    onclick="this.textContent='Bhej Diya! ✓'; this.style.background='#3a8a5c';">
+                    Paighaam Bhejo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 <a href="#">Ahmed Raza</a>. Pyaar se banaya Karachi mein 🇵🇰</p>
+        <div class="footer-socials">
+            <a href="#" class="footer-social">in</a>
+            <a href="#" class="footer-social">gh</a>
+            <a href="#" class="footer-social">tw</a>
+            <a href="#" class="footer-social">dr</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var links = document.getElementById('navLinks');
+            var b1 = document.getElementById('bar1');
+            var b2 = document.getElementById('bar2');
+            var b3 = document.getElementById('bar3');
+            links.classList.toggle('open');
+            if (links.classList.contains('open')) {
+                b1.style.transform = 'rotate(45deg) translate(5px, 5px)';
+                b2.style.opacity = '0';
+                b3.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+            } else {
+                b1.style.transform = ''; b2.style.opacity = ''; b3.style.transform = '';
+            }
+        }
+        function closeMenu() {
+            var links = document.getElementById('navLinks');
+            links.classList.remove('open');
+            document.getElementById('bar1').style.transform = '';
+            document.getElementById('bar2').style.opacity = '';
+            document.getElementById('bar3').style.transform = '';
+        }
+
+        // Scroll animation
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .proj-card, .tl-item, .about-img-box, .about-text').forEach(function (el) {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
